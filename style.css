@@ -631,52 +631,57 @@ em { font-style: italic; }
 
 .ct-card { padding-bottom: 2rem; }
 .ct-card .cv-title { padding-bottom: 1rem; border-bottom: 2px solid var(--dark); }
-.ct-form { display: grid; gap: 1.5rem; padding-top: 1.75rem; }
-.ct-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-.ct-field { display: grid; gap: 0.5rem; }
-.ct-field label { font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; }
-.ct-field input,
-.ct-field select,
-.ct-field textarea {
+.ct-block { padding-top: 1.75rem; }
+.ct-label { padding-bottom: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* Correo grande que se copia con un toque */
+.ct-copy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
   width: 100%;
-  padding: 0.9rem 1rem;
+  padding: 1.25rem 1.5rem;
   border: 1px solid var(--secondary);
   border-radius: 0.75rem;
   background: rgb(255 255 255 / 0.25);
   color: var(--dark);
-  font: inherit;
-  font-size: max(16px, 1.1rem);
-  line-height: 1.4;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
-.ct-field textarea { min-height: 11rem; resize: vertical; }
-.ct-field select {
-  appearance: none;
-  padding-right: 2.75rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2311120d' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 1rem center;
-  background-size: 1.1rem;
-  cursor: pointer;
+.ct-address {
+  min-width: 0;
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: 2.4rem;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
 }
-.ct-field ::placeholder { color: var(--secondary); opacity: 1; }
-.ct-field input:focus-visible,
-.ct-field select:focus-visible,
-.ct-field textarea:focus-visible {
-  outline: 2px solid var(--dark);
-  outline-offset: 2px;
-  border-color: var(--dark);
-  background-color: rgb(255 255 255 / 0.45);
+.ct-copy-cta {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.6rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--secondary);
+  color: var(--primary);
+  font-weight: 500;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease;
 }
-.ct-honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.ct-copy-cta svg { width: 1.2rem; height: 1.2rem; min-width: 16px; min-height: 16px; }
+.ct-copy.is-copied { border-color: var(--dark); background: rgb(255 255 255 / 0.45); }
+.ct-copy.is-copied .ct-copy-cta { background: var(--dark); }
+@media (hover: hover) { .ct-copy:hover { background: rgb(255 255 255 / 0.45); border-color: var(--dark); } }
+.ct-status { min-height: 1.5em; padding-top: 0.6rem; font-weight: 500; }
 
-.ct-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
-.ct-submit { min-height: 48px; padding-inline: 1.5rem; text-align: center; }
-.ct-submit:disabled { opacity: 0.6; cursor: progress; }
-.ct-status { font-weight: 500; }
-.ct-status[data-kind="error"] { color: #8a2a1c; }
+.ct-apps .btn { min-height: 48px; text-align: center; }
+.ct-tips .cv-bullets { padding-top: 0; }
 
 @media (max-width: 767.98px) {
-  .ct-row { grid-template-columns: 1fr; }
-  .ct-submit { width: 100%; }
+  .ct-copy { flex-direction: column; align-items: stretch; padding: 1.1rem; }
+  .ct-address { font-size: 1.75rem; }
+  .ct-copy-cta { justify-content: center; }
+  .ct-apps { display: grid; grid-template-columns: 1fr; }
 }
+@media (prefers-reduced-motion: reduce) { .ct-copy, .ct-copy-cta { transition: none; } }

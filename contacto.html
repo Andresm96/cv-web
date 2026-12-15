@@ -30,7 +30,6 @@
           <p class="p-desc">Cuéntame sobre tu proyecto: una web, una app o una idea que aún no tiene forma. Te respondo en uno o dos días hábiles.</p>
         </div>
         <ul class="ct-channels">
-          <li><span>Correo</span><a href="mailto:andresfelipemc1152@gmail.com">andresfelipemc1152@gmail.com</a></li>
           <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/andres-mc-ux-ui/" target="_blank" rel="noopener">andres-mc-ux-ui ↗</a></li>
           <li><span>Behance</span><a href="https://www.behance.net/andresfelimc1152" target="_blank" rel="noopener">andresfelimc1152 ↗</a></li>
           <li><span>Ubicación</span><p>Medellín, Colombia</p></li>
@@ -39,97 +38,93 @@
     </aside>
 
     <section class="cell box p-show ct-card" style="--d: 0.12s" aria-labelledby="ct-title">
-      <h2 class="cv-title" id="ct-title">Envíame un <em>mensaje</em></h2>
+      <h2 class="cv-title" id="ct-title">Escríbeme un <em>correo</em></h2>
 
-      <form class="ct-form" id="ct-form"
-            action="https://formsubmit.co/andresfelipemc1152@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="Nuevo mensaje desde tu portafolio">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_next" value="https://andresm96.github.io/cv-web/contacto.html?enviado=1">
-        <!-- Trampa para bots: las personas no ven este campo -->
-        <input type="text" name="_honey" class="ct-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="ct-block">
+        <p class="ct-label" id="ct-mail-label">Mi correo</p>
+        <button class="ct-copy" type="button" data-email="andresfelipemc1152@gmail.com" aria-describedby="ct-mail-label">
+          <span class="ct-address">andresfelipemc1152@<wbr>gmail.com</span>
+          <span class="ct-copy-cta">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M5 15V6a2 2 0 0 1 2-2h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span class="ct-copy-text">Copiar</span>
+          </span>
+        </button>
+        <p class="ct-status" id="ct-status" role="status" aria-live="polite"></p>
+      </div>
 
-        <div class="ct-row">
-          <div class="ct-field">
-            <label for="ct-name">Nombre</label>
-            <input id="ct-name" name="nombre" type="text" autocomplete="name" required maxlength="80">
-          </div>
-          <div class="ct-field">
-            <label for="ct-email">Correo</label>
-            <input id="ct-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120">
-          </div>
+      <div class="ct-block">
+        <p class="ct-label">O abre un correo nuevo, ya dirigido a mí, en</p>
+        <div class="p-actions ct-apps">
+          <a class="btn" data-mail="gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=andresfelipemc1152@gmail.com" target="_blank" rel="noopener">Gmail ↗</a>
+          <a class="btn btn--ghost" data-mail="outlook" href="https://outlook.live.com/mail/0/deeplink/compose?to=andresfelipemc1152@gmail.com" target="_blank" rel="noopener">Outlook ↗</a>
+          <a class="btn btn--ghost" data-mail="app" href="mailto:andresfelipemc1152@gmail.com">App de correo</a>
         </div>
+      </div>
 
-        <div class="ct-field">
-          <label for="ct-type">Tipo de proyecto</label>
-          <select id="ct-type" name="tipo_de_proyecto">
-            <option>Diseño de sitio web</option>
-            <option>Aplicación móvil</option>
-            <option>UX/UI de producto digital</option>
-            <option>Identidad visual o diseño gráfico</option>
-            <option>Oferta laboral</option>
-            <option>Otro</option>
-          </select>
-        </div>
-
-        <div class="ct-field">
-          <label for="ct-msg">Mensaje</label>
-          <textarea id="ct-msg" name="mensaje" rows="6" required maxlength="3000" placeholder="¿Qué necesitas, para cuándo y cualquier detalle que me ayude a entenderlo?"></textarea>
-        </div>
-
-        <div class="ct-foot">
-          <button class="btn ct-submit" type="submit">Enviar mensaje</button>
-          <p class="ct-status" id="ct-status" role="status" aria-live="polite"></p>
-        </div>
-      </form>
+      <div class="ct-block ct-tips">
+        <p class="ct-label">Para responderte más rápido, cuéntame</p>
+        <ul class="cv-bullets">
+          <li>Qué tipo de proyecto es: sitio web, app móvil, producto digital o identidad visual.</li>
+          <li>Para cuándo lo necesitas.</li>
+          <li>Referencias, enlaces o lo que ya tengas avanzado.</li>
+        </ul>
+      </div>
     </section>
 
   </main>
 
   <script>
     (function () {
-      var form = document.getElementById('ct-form');
+      var button = document.querySelector('.ct-copy');
+      var label = button.querySelector('.ct-copy-text');
       var status = document.getElementById('ct-status');
-      var button = form.querySelector('.ct-submit');
-      var fallback = 'No se pudo enviar. Escríbeme directamente a andresfelipemc1152@gmail.com.';
+      var email = button.dataset.email;
+      var timer;
 
-      function show(text, kind) {
-        status.textContent = text;
-        status.dataset.kind = kind || '';
+      // Asunto y guía ya escritos en el correo nuevo
+      var subject = 'Proyecto desde tu portafolio';
+      var body = 'Hola Andrés,\n\nTipo de proyecto: \nPara cuándo lo necesito: \nReferencias o enlaces: \n\nCuéntame más: \n';
+      var s = encodeURIComponent(subject), b = encodeURIComponent(body);
+      var links = {
+        gmail: 'https://mail.google.com/mail/?view=cm&fs=1&to=' + email + '&su=' + s + '&body=' + b,
+        outlook: 'https://outlook.live.com/mail/0/deeplink/compose?to=' + email + '&subject=' + s + '&body=' + b,
+        app: 'mailto:' + email + '?subject=' + s + '&body=' + b
+      };
+      document.querySelectorAll('[data-mail]').forEach(function (a) { a.href = links[a.dataset.mail]; });
+
+      function done(ok) {
+        button.classList.toggle('is-copied', ok);
+        label.textContent = ok ? '¡Copiado!' : 'Copiar';
+        status.textContent = ok ? 'Correo copiado. Pégalo en tu app de correo.' : 'No se pudo copiar. Selecciona el correo y cópialo a mano.';
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          button.classList.remove('is-copied');
+          label.textContent = 'Copiar';
+          status.textContent = '';
+        }, 3000);
       }
 
-      // Vuelta desde el envío sin JavaScript
-      if (new URLSearchParams(location.search).get('enviado') === '1') {
-        show('¡Gracias! Tu mensaje llegó. Te responderé pronto.', 'ok');
+      // Respaldo para navegadores sin acceso al portapapeles moderno
+      function legacyCopy() {
+        var input = document.createElement('textarea');
+        input.value = email;
+        input.setAttribute('readonly', '');
+        input.style.position = 'fixed';
+        input.style.opacity = '0';
+        document.body.appendChild(input);
+        input.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(input);
+        return ok;
       }
 
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        if (!form.reportValidity()) return;
-
-        button.disabled = true;
-        button.textContent = 'Enviando…';
-        show('');
-
-        fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
-          method: 'POST',
-          headers: { 'Accept': 'application/json' },
-          body: new FormData(form)
-        })
-          .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
-          .then(function (res) {
-            if (res.ok && String(res.d.success) === 'true') {
-              form.reset();
-              show('¡Gracias! Tu mensaje llegó. Te responderé pronto.', 'ok');
-            } else {
-              show(fallback, 'error');
-            }
-          })
-          .catch(function () { show(fallback, 'error'); })
-          .finally(function () {
-            button.disabled = false;
-            button.textContent = 'Enviar mensaje';
-          });
+      button.addEventListener('click', function () {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(email).then(function () { done(true); }, function () { done(legacyCopy()); });
+        } else {
+          done(legacyCopy());
+        }
       });
     })();
   </script>
