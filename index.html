@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Andrés Murillo · UX/UI</title>
+  <meta name="description" content="Portafolio de Andrés Felipe Murillo Cardona, diseñador UX/UI y gráfico.">
+
+  <!-- Activa las animaciones de entrada solo si hay JavaScript -->
+  <script>document.documentElement.classList.add('js', 'is-loading');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Barra de carga superior -->
+  <div class="progress" aria-hidden="true"></div>
+
+  <!-- Foto que aparece centrada al cargar y luego "vuela" a su tarjeta -->
+  <div class="preloader" aria-hidden="true">
+    <img src="recursos/foto-andres.webp" alt="">
+  </div>
+
+  <main class="bento">
+
+    <!-- 1. Encabezado -->
+    <header class="cell cell--header">
+      <div class="box" data-from="up">
+        <nav class="nav">
+          <a class="logo" href="#" data-split>Andrés Murillo</a>
+          <!-- Cambia el enlace por tu CV en PDF (por ejemplo recursos/cv.pdf) -->
+          <a class="btn" href="hoja-de-vida.html">Hoja de vida</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- 2. Presentación -->
+    <section class="cell cell--intro">
+      <div class="box" data-from="right">
+        <div class="intro">
+          <img class="intro-icon" src="recursos/intro-icon.svg" alt="">
+          <h1 class="intro-heading" data-split>Diseño experiencias digitales con <em>intención</em> y estética</h1>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Foto -->
+    <div class="cell cell--photo">
+      <div class="box box--dark box--photo photo-box">
+        <img src="recursos/foto-andres.webp" alt="Retrato de Andrés Felipe Murillo Cardona">
+      </div>
+    </div>
+
+    <!-- 4. Sobre mí -->
+    <section class="cell cell--about">
+      <div class="box" data-from="down">
+        <a class="about" href="hoja-de-vida.html">
+          <span class="about-bar">
+            <svg class="about-icon" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+              <circle cx="22" cy="22" r="21" stroke="currentColor" stroke-width="0.8"/>
+              <circle cx="22" cy="22" r="16" stroke="currentColor" stroke-width="0.6"/>
+              <circle cx="22" cy="22" r="11.5" stroke="currentColor" stroke-width="0.6"/>
+              <circle cx="22" cy="22" r="7" stroke="currentColor" stroke-width="0.6"/>
+              <circle cx="22" cy="22" r="2.2" fill="currentColor"/>
+            </svg>
+            <span class="about-cta">Ver hoja de vida
+              <svg class="arrow arrow--lg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </span>
+          <p class="about-text">Especialista en UX/UI y Diseño Gráfico con enfoque en resultados y mejora continua. Lidero equipos para crear experiencias digitales de alto impacto estético y funcional, optimizando recursos con análisis de métricas y herramientas de diseño y CRM.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- 5. Contacto (cambia el correo) -->
+    <section class="cell cell--contact">
+      <div class="box box--dark" data-from="down">
+        <a class="contact" href="mailto:andresfelipemc1152@gmail.com">
+          <span class="contact-bar">
+            <span class="contact-label">¿Tienes alguna pregunta?</span>
+            <svg class="arrow arrow--lg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 19 19 5M8 5h11v11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <h2 class="contact-heading" data-split>Trabajemos <em>juntos</em></h2>
+        </a>
+      </div>
+    </section>
+
+    <!-- 6. Proyectos web (acordeón). Cada uno abre su página en /proyectos -->
+    <section class="cell cell--work" id="proyectos" aria-labelledby="work-title">
+      <div class="box box--work" data-from="left">
+        <header class="work-header">
+          <h2 class="work-title" id="work-title" data-split>Proyectos <em>web</em></h2>
+        </header>
+        <div class="work-list">
+
+
+          <article class="work-item is-open">
+            <div class="work-head">
+              <h3><button class="work-toggle" aria-expanded="true" aria-controls="work-1">Los Perritos</button></h3>
+              <a class="work-arrow" href="proyectos/los-perritos.html" aria-label="Ver proyecto Los Perritos">
+                <svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+            <div class="work-panel" id="work-1">
+              <div class="work-panel-inner">
+                <a class="thumb" href="proyectos/los-perritos.html" aria-label="Ver proyecto Los Perritos">
+                  <img src="recursos/proyectos/los-perritos-thumb.jpg" alt="Vista previa del sitio web de Los Perritos">
+                </a>
+              </div>
+            </div>
+            <span class="work-border" aria-hidden="true"></span>
+          </article>
+          <article class="work-item">
+            <div class="work-head">
+              <h3><button class="work-toggle" aria-expanded="false" aria-controls="work-2">Hostel Rincón del Francés</button></h3>
+              <a class="work-arrow" href="proyectos/rincon-del-frances.html" aria-label="Ver proyecto Hostel Rincón del Francés">
+                <svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+            <div class="work-panel" id="work-2">
+              <div class="work-panel-inner">
+                <a class="thumb" href="proyectos/rincon-del-frances.html" aria-label="Ver proyecto Hostel Rincón del Francés">
+                  <img src="recursos/proyectos/rincon-del-frances-thumb.jpg" alt="Vista previa del sitio web de Hostel Rincón del Francés" loading="lazy">
+                </a>
+              </div>
+            </div>
+            <span class="work-border" aria-hidden="true"></span>
+          </article>
+          <article class="work-item">
+            <div class="work-head">
+              <h3><button class="work-toggle" aria-expanded="false" aria-controls="work-3">KitchFood</button></h3>
+              <a class="work-arrow" href="proyectos/kitchfood.html" aria-label="Ver proyecto KitchFood">
+                <svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+            <div class="work-panel" id="work-3">
+              <div class="work-panel-inner">
+                <a class="thumb" href="proyectos/kitchfood.html" aria-label="Ver proyecto KitchFood">
+                  <img src="recursos/proyectos/kitchfood-thumb.jpg" alt="Vista previa del sitio web de KitchFood" loading="lazy">
+                </a>
+              </div>
+            </div>
+            <span class="work-border" aria-hidden="true"></span>
+          </article>
+          <article class="work-item">
+            <div class="work-head">
+              <h3><button class="work-toggle" aria-expanded="false" aria-controls="work-4">Home CEIPA</button></h3>
+              <a class="work-arrow" href="proyectos/home-ceipa.html" aria-label="Ver proyecto Home CEIPA">
+                <svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+            <div class="work-panel" id="work-4">
+              <div class="work-panel-inner">
+                <a class="thumb" href="proyectos/home-ceipa.html" aria-label="Ver proyecto Home CEIPA">
+                  <img src="recursos/proyectos/home-ceipa-thumb.jpg" alt="Vista previa del prototipo de Home CEIPA" loading="lazy">
+                </a>
+              </div>
+            </div>
+            <span class="work-border" aria-hidden="true"></span>
+          </article>
+          <article class="work-item">
+            <div class="work-head">
+              <h3><button class="work-toggle" aria-expanded="false" aria-controls="work-5">Factor Libre</button></h3>
+              <a class="work-arrow" href="proyectos/factor-libre.html" aria-label="Ver proyecto Factor Libre">
+                <svg class="arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+            <div class="work-panel" id="work-5">
+              <div class="work-panel-inner">
+                <a class="thumb" href="proyectos/factor-libre.html" aria-label="Ver proyecto Factor Libre">
+                  <img src="recursos/proyectos/factor-libre-thumb.jpg" alt="Vista previa del prototipo de Factor Libre" loading="lazy">
+                </a>
+              </div>
+            </div>
+            <span class="work-border" aria-hidden="true"></span>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Redes (cambia los enlaces) -->
+    <footer class="cell cell--social">
+      <div class="box" data-from="down">
+        <ul class="social">
+          <li><a href="https://www.linkedin.com/in/andres-mc-ux-ui/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.behance.net/andresfelimc1152" target="_blank" rel="noopener">Behance</a></li>
+          <li><a href="https://github.com/Andresm96" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+    </footer>
+
+  </main>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Configuración local de herramientas
+.claude/
+.impeccable/
+
+# Imágenes de respaldo o referencia que la web no usa
+recursos/img-andres.jpg
+recursos/foto-andres-original.webp
+recursos/ejemplo-columnas-2.png
+
+# Sistema
+.DS_Store
+Thumbs.db

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home CEIPA · Andrés Murillo</title>
+  <meta name="description" content="Prototipo interactivo en Figma de la página de inicio de CEIPA. Recorre el menú principal (Programas, Admisiones, Financiación, CEIPA Virtual y ASU) y">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <main class="bento bento--project">
+
+    <header class="cell cell--header">
+      <div class="box">
+        <nav class="nav">
+          <a class="logo" href="../index.html">Andrés Murillo</a>
+          <a class="btn" href="../index.html#proyectos">← Volver</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="cell p-side">
+      <section class="box p-info" style="--d: 0.08s">
+        <p class="p-count">Proyecto 04 / 05</p>
+        <div>
+          <h1 class="p-title">Home <em>CEIPA</em></h1>
+          <p class="p-desc">Prototipo interactivo en Figma de la página de inicio de CEIPA. Recorre el menú principal (Programas, Admisiones, Financiación, CEIPA Virtual y ASU) y los bloques de la home, empezando por el banner principal con su llamado a la acción.</p>
+        </div>
+        <div>
+          <dl class="p-meta">
+            <dt>Tipo</dt><dd>Prototipo interactivo</dd>
+            <dt>Formato</dt><dd>Figma · escritorio</dd>
+            <dt>Rol</dt><dd>Diseño UX/UI</dd>
+          </dl>
+          <div class="p-actions" style="padding-top: 1.5rem"><a class="btn" href="https://www.figma.com/proto/xsdqebjNSL3AkF4LUyGGXb/home-CEIPA?node-id=101-1552&amp;t=N3gTQbv8MXdqMbGG-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=0%253A1" target="_blank" rel="noopener">Abrir en Figma</a><a class="btn btn--ghost" href="https://www.behance.net/gallery/76160019/Andrs-murillo" target="_blank" rel="noopener">Ver en Behance</a></div>
+        </div>
+      </section>
+
+      <nav class="box box--dark p-next" style="--d: 0.16s" aria-label="Siguiente proyecto">
+        <a href="factor-libre.html">
+          <span><small>Siguiente proyecto</small><strong>Factor Libre</strong></span>
+          <svg class="arrow arrow--lg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </nav>
+    </div>
+
+    <section class="cell box box--dark p-show" style="--d: 0.12s" aria-label="Diseño del proyecto">
+          <div class="browser">
+            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Home CEIPA · Inicio</span></div>
+            <iframe data-src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fproto%2FxsdqebjNSL3AkF4LUyGGXb%2Fhome-CEIPA%3Fnode-id%3D101-1552%26t%3DGovofXc8sLpoC3ta-1%26scaling%3Dmin-zoom%26content-scaling%3Dfixed%26page-id%3D0%253A1" title="Prototipo de Home CEIPA en Figma" allowfullscreen></iframe>
+            <a class="p-mobile-shot" href="https://www.figma.com/proto/xsdqebjNSL3AkF4LUyGGXb/home-CEIPA?node-id=101-1552&amp;t=N3gTQbv8MXdqMbGG-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=0%253A1" target="_blank" rel="noopener" aria-label="Abrir el prototipo de Home CEIPA en Figma">
+              <img src="../recursos/proyectos/home-ceipa-thumb.jpg" alt="Vista completa del prototipo de Home CEIPA" loading="lazy">
+            </a>
+          </div>
+          <p class="p-note"><span class="only-desktop">Haz clic dentro del prototipo para navegarlo. Si no carga, ábrelo directamente en Figma.</span><span class="only-mobile">En el celular se muestra la vista completa. Toca la imagen para abrir el prototipo en Figma.</span></p>
+          <script>
+            // El prototipo de Figma solo se carga en pantallas de 768 px o más
+            (function () {
+              var frame = document.querySelector('iframe[data-src]');
+              var wide = window.matchMedia('(min-width: 768px)');
+              function load() { if (wide.matches && !frame.src) frame.src = frame.dataset.src; }
+              load();
+              wide.addEventListener('change', load);
+            })();
+          </script>
+    </section>
+
+  </main>
+</body>
+</html>
