@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto · Andrés Murillo</title>
+  <meta name="description" content="Escríbele a Andrés Murillo, diseñador UX/UI en Medellín, para trabajar juntos en tu próximo proyecto digital.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="bento bento--project bento--contact">
+
+    <header class="cell cell--header">
+      <div class="box">
+        <nav class="nav">
+          <a class="logo" href="index.html">Andrés Murillo</a>
+          <a class="btn" href="index.html">← Volver</a>
+        </nav>
+      </div>
+    </header>
+
+    <aside class="cell p-side">
+      <section class="box box--dark p-info ct-info" style="--d: 0.06s">
+        <div>
+          <p class="p-count">Contacto</p>
+          <h1 class="p-title">Trabajemos <em>juntos</em></h1>
+          <p class="p-desc">Cuéntame sobre tu proyecto: una web, una app o una idea que aún no tiene forma. Te respondo en uno o dos días hábiles.</p>
+        </div>
+        <ul class="ct-channels">
+          <li><span>Correo</span><a href="mailto:andresfelipemc1152@gmail.com">andresfelipemc1152@gmail.com</a></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/andres-mc-ux-ui/" target="_blank" rel="noopener">andres-mc-ux-ui ↗</a></li>
+          <li><span>Behance</span><a href="https://www.behance.net/andresfelimc1152" target="_blank" rel="noopener">andresfelimc1152 ↗</a></li>
+          <li><span>Ubicación</span><p>Medellín, Colombia</p></li>
+        </ul>
+      </section>
+    </aside>
+
+    <section class="cell box p-show ct-card" style="--d: 0.12s" aria-labelledby="ct-title">
+      <h2 class="cv-title" id="ct-title">Envíame un <em>mensaje</em></h2>
+
+      <form class="ct-form" id="ct-form"
+            action="https://formsubmit.co/andresfelipemc1152@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="Nuevo mensaje desde tu portafolio">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://andresm96.github.io/cv-web/contacto.html?enviado=1">
+        <!-- Trampa para bots: las personas no ven este campo -->
+        <input type="text" name="_honey" class="ct-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <div class="ct-row">
+          <div class="ct-field">
+            <label for="ct-name">Nombre</label>
+            <input id="ct-name" name="nombre" type="text" autocomplete="name" required maxlength="80">
+          </div>
+          <div class="ct-field">
+            <label for="ct-email">Correo</label>
+            <input id="ct-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120">
+          </div>
+        </div>
+
+        <div class="ct-field">
+          <label for="ct-type">Tipo de proyecto</label>
+          <select id="ct-type" name="tipo_de_proyecto">
+            <option>Diseño de sitio web</option>
+            <option>Aplicación móvil</option>
+            <option>UX/UI de producto digital</option>
+            <option>Identidad visual o diseño gráfico</option>
+            <option>Oferta laboral</option>
+            <option>Otro</option>
+          </select>
+        </div>
+
+        <div class="ct-field">
+          <label for="ct-msg">Mensaje</label>
+          <textarea id="ct-msg" name="mensaje" rows="6" required maxlength="3000" placeholder="¿Qué necesitas, para cuándo y cualquier detalle que me ayude a entenderlo?"></textarea>
+        </div>
+
+        <div class="ct-foot">
+          <button class="btn ct-submit" type="submit">Enviar mensaje</button>
+          <p class="ct-status" id="ct-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      var form = document.getElementById('ct-form');
+      var status = document.getElementById('ct-status');
+      var button = form.querySelector('.ct-submit');
+      var fallback = 'No se pudo enviar. Escríbeme directamente a andresfelipemc1152@gmail.com.';
+
+      function show(text, kind) {
+        status.textContent = text;
+        status.dataset.kind = kind || '';
+      }
+
+      // Vuelta desde el envío sin JavaScript
+      if (new URLSearchParams(location.search).get('enviado') === '1') {
+        show('¡Gracias! Tu mensaje llegó. Te responderé pronto.', 'ok');
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+
+        button.disabled = true;
+        button.textContent = 'Enviando…';
+        show('');
+
+        fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: new FormData(form)
+        })
+          .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+          .then(function (res) {
+            if (res.ok && String(res.d.success) === 'true') {
+              form.reset();
+              show('¡Gracias! Tu mensaje llegó. Te responderé pronto.', 'ok');
+            } else {
+              show(fallback, 'error');
+            }
+          })
+          .catch(function () { show(fallback, 'error'); })
+          .finally(function () {
+            button.disabled = false;
+            button.textContent = 'Enviar mensaje';
+          });
+      });
+    })();
+  </script>
+</body>
+</html>
