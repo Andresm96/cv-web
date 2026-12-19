@@ -9,6 +9,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <style>
+    .cv-duo--refs { grid-template-columns: 1fr; }
+    .cv-refs { align-items: stretch; justify-content: flex-start; }
+    .cv-ref-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; padding-top: 1.25rem; }
+    .cv-ref { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; min-width: 0; padding-top: 1rem; border-top: 1px solid var(--secondary); break-inside: avoid; }
+    .cv-ref-name { font-family: "DM Serif Display", Georgia, serif; font-size: 1.55rem; font-weight: 400; line-height: 1.1; }
+    .cv-ref-role, .cv-ref-org { line-height: 1.4; }
+    .cv-ref-org { opacity: 0.75; }
+    .cv-ref a { overflow-wrap: anywhere; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    @media (max-width: 767.98px) { .cv-ref-list { grid-template-columns: 1fr; gap: 1rem; } }
+    @media print { .bento--cv .cv-refs { display: flex !important; } .cv-ref-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; } .cv-ref { border-color: #999; } }
+  </style>
+
 </head>
 <body>
   <main class="bento bento--project bento--cv">
@@ -203,12 +216,30 @@
         </section>
       </div>
 
-      <div class="cv-duo">
-        <!-- Referencias -->
+      <div class="cv-duo cv-duo--refs">
+        <!-- Referencias profesionales -->
         <section class="box cv-card cv-refs" style="--d: 0.3s" aria-labelledby="cv-ref">
-          <p class="cv-eyebrow" id="cv-ref">Referencias</p>
-          <p class="cv-text">Referencias laborales disponibles a solicitud.</p>
-          <a class="cv-link" href="mailto:andresfelipemc1152@gmail.com?subject=Referencias%20laborales">Pedirlas por correo ↗</a>
+          <h2 class="cv-title cv-title--rule" id="cv-ref">Referencias <em>profesionales</em></h2>
+          <div class="cv-ref-list">
+            <article class="cv-ref">
+              <h3 class="cv-ref-name">Alejandro Gómez Coronado</h3>
+              <p class="cv-ref-role">Director de Marketing Digital en CEIPA</p>
+              <a href="mailto:alejandro.gcoronado@gmail.com">alejandro.gcoronado@gmail.com</a>
+              <a href="tel:+573183497650">+57 318 349 7650</a>
+            </article>
+            <article class="cv-ref">
+              <h3 class="cv-ref-name">Mateo Marulanda Cifuentes</h3>
+              <p class="cv-ref-role">Ingeniero de software en Mercado Libre</p>
+              <a href="mailto:marulandamateo@gmail.com">marulandamateo@gmail.com</a>
+              <a href="tel:3183638409">318 363 8409</a>
+            </article>
+            <article class="cv-ref">
+              <h3 class="cv-ref-name">Laura Isabel Londoño Guerrero</h3>
+              <p class="cv-ref-role">Diseñadora Social Media &amp; Ecommerce</p>
+              <p class="cv-ref-org">Jantzen Brands Company</p>
+              <a href="mailto:Lau.isalondo@gmail.com">Lau.isalondo@gmail.com</a>
+            </article>
+          </div>
         </section>
 
         <!-- Siguiente paso -->
